@@ -1,0 +1,191 @@
+@SpendlyraApi_HostAddress = http://localhost:5199
+
+### Accounts
+
+GET {{SpendlyraApi_HostAddress}}/accounts
+
+###
+GET {{SpendlyraApi_HostAddress}}/accounts/2
+
+### The balance is calculated, never stored
+GET {{SpendlyraApi_HostAddress}}/accounts/2/balance
+
+###
+POST {{SpendlyraApi_HostAddress}}/accounts
+Content-Type: application/json
+
+{
+  "name": "Poupança",
+  "initialBalance": 5000.00
+}
+
+### 400 - name is required
+POST {{SpendlyraApi_HostAddress}}/accounts
+Content-Type: application/json
+
+{
+  "name": "",
+  "initialBalance": 100
+}
+
+### 200 - rename an account
+PUT {{SpendlyraApi_HostAddress}}/accounts/1
+Content-Type: application/json
+
+{
+  "name": "Carteira física",
+  "initialBalance": 200.00
+}
+
+### 400 - account still used by transactions, so it is not deleted
+DELETE {{SpendlyraApi_HostAddress}}/accounts/2
+
+
+### Categories
+
+GET {{SpendlyraApi_HostAddress}}/categories
+
+### How much of the monthly budget was used
+GET {{SpendlyraApi_HostAddress}}/categories/3/budget/2026/9
+
+### Category 1 has no budget: hasBudget false, remaining null
+GET {{SpendlyraApi_HostAddress}}/categories/1/budget/2026/9
+
+### 400 - month out of range
+GET {{SpendlyraApi_HostAddress}}/categories/3/budget/2026/13
+
+### 400 - year out of range
+GET {{SpendlyraApi_HostAddress}}/categories/3/budget/-5/9
+
+### 400 - category still used by transactions, so it is not deleted
+DELETE {{SpendlyraApi_HostAddress}}/categories/3
+
+###
+POST {{SpendlyraApi_HostAddress}}/categories
+Content-Type: application/json
+
+{
+  "name": "Lazer",
+  "monthlyBudget": 300.00
+}
+
+### 200 - raise the Mercado budget from 800 to 900
+PUT {{SpendlyraApi_HostAddress}}/categories/3
+Content-Type: application/json
+
+{
+  "name": "Mercado",
+  "monthlyBudget": 900.00
+}
+
+
+### Transactions
+
+GET {{SpendlyraApi_HostAddress}}/transactions
+
+###
+GET {{SpendlyraApi_HostAddress}}/transactions/1
+
+### 201 - type 1 = Income, type 2 = Expense
+POST {{SpendlyraApi_HostAddress}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Farmácia",
+  "amount": 89.90,
+  "type": 2,
+  "date": "2026-09-14T00:00:00",
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 400 - amount must be greater than zero
+POST {{SpendlyraApi_HostAddress}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Teste",
+  "amount": 0,
+  "type": 2,
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 400 - category does not exist
+POST {{SpendlyraApi_HostAddress}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Teste",
+  "amount": 50,
+  "type": 2,
+  "categoryId": 99,
+  "accountId": 2
+}
+
+### 400 - no "type" at all. Without the check it would be saved as 0
+### and counted as an expense.
+POST {{SpendlyraApi_HostAddress}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Sem type",
+  "amount": 500,
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 400 - type outside the enum
+POST {{SpendlyraApi_HostAddress}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Teste",
+  "amount": 500,
+  "type": 99,
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 200 - PUT alters a transaction. Check the account balance after.
+PUT {{SpendlyraApi_HostAddress}}/transactions/2
+Content-Type: application/json
+
+{
+  "description": "Mercado do mês (corrigido)",
+  "amount": 300.00,
+  "type": 2,
+  "date": "2026-09-10T00:00:00",
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 400 - PUT with a broken rule
+PUT {{SpendlyraApi_HostAddress}}/transactions/2
+Content-Type: application/json
+
+{
+  "description": "Teste",
+  "amount": -10,
+  "type": 2,
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 404 - PUT on an id that does not exist
+PUT {{SpendlyraApi_HostAddress}}/transactions/999
+Content-Type: application/json
+
+{
+  "description": "Teste",
+  "amount": 10,
+  "type": 2,
+  "categoryId": 3,
+  "accountId": 2
+}
+
+### 404
+GET {{SpendlyraApi_HostAddress}}/transactions/999
+
+### 204
+DELETE {{SpendlyraApi_HostAddress}}/transactions/2

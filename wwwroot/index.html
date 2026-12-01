@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendlyra — Painel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="faixa">
+      <div class="marca">
+        <span class="ponto"></span>
+        Spendlyra
+        <small>controle financeiro pessoal</small>
+      </div>
+      <nav class="menu">
+        <a href="index.html" class="ativo">Painel</a>
+        <a href="lancamentos.html">Lançamentos</a>
+        <a href="cadastros.html">Cadastros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Painel</h1>
+    <p class="sub">Tudo nesta tela vem da nossa API, em <code>http://localhost:5199</code>.</p>
+
+    <div id="aviso" class="aviso" hidden></div>
+
+    <h2>Contas</h2>
+    <div class="grade" id="contas"></div>
+
+    <h2>Orçamento do mês</h2>
+    <div class="cartao" id="orcamentos"></div>
+
+    <h2>Últimos lançamentos</h2>
+    <div class="moldura">
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Conta</th>
+              <th>Tipo</th>
+              <th class="num">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="lancamentos"></tbody>
+        </table>
+      </div>
+      <div class="vazio" id="vazio" hidden>Nenhum lançamento ainda.</div>
+    </div>
+  </main>
+
+  <footer>
+    Spendlyra · Lucas Fernando Vasconcelos da Silva e Augusto Carneiro · TI23<br>
+    Dados em <code>spendlyra.db</code> (SQLite)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

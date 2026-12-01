@@ -1,0 +1,7 @@
+bin/
+obj/
+
+# the SQLite database file, created on the first run
+spendlyra.db
+spendlyra.db-shm
+spendlyra.db-wal

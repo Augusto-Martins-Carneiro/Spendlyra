@@ -1,0 +1,313 @@
+/* ============================================================
+   Spendlyra — tokens de design
+   Herdados do Ciberlyra (marca irmã): Guardian Green no primário,
+   Trust Blue, Cyber Purple e as cores semânticas.
+   ============================================================ */
+:root {
+  --primary-50:  #E1F5EE;
+  --primary-100: #9FE1CB;
+  --primary-400: #1D9E75;
+  --primary-500: #168360;
+  --primary-600: #0F6E56;
+  --primary-900: #04342C;
+
+  --secondary-500: #2774C2;
+  --accent-500:    #6960CA;
+
+  --danger-50:  #FCEBEB;
+  --danger-500: #C53B3A;
+  --success-50:  #E7F8EF;
+  --success-500: #149254;
+  --warning-50:  #FAEEDA;
+  --warning-500: #D48A1F;
+
+  --neutral-0:   #FFFFFF;
+  --neutral-50:  #F4F9F6;
+  --neutral-100: #E8EFEC;
+  --neutral-200: #D1DBD6;
+  --neutral-300: #AEBBB5;
+  --neutral-500: #75817C;
+  --neutral-700: #45514E;
+  --neutral-800: #2A3735;
+  --neutral-900: #04342C;
+
+  --font-sans:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  --radius:    12px;
+  --radius-sm: 8px;
+  --shadow:    0 1px 2px rgba(4, 52, 44, .06), 0 4px 12px rgba(4, 52, 44, .05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--neutral-50);
+  color: var(--neutral-800);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- cabeçalho ---------- */
+.topo {
+  background: var(--primary-900);
+  color: var(--neutral-0);
+  padding: 18px 0;
+}
+.topo .faixa {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.marca {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -.02em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.marca .ponto {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--primary-100);
+}
+.marca small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--primary-100);
+  letter-spacing: 0;
+}
+.menu { display: flex; gap: 6px; margin-left: auto; }
+.menu a {
+  color: var(--primary-100);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+}
+.menu a:hover { background: rgba(255,255,255,.08); color: var(--neutral-0); }
+.menu a.ativo { background: var(--primary-600); color: var(--neutral-0); }
+
+/* ---------- estrutura ---------- */
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--neutral-900);
+  margin: 0 0 4px;
+}
+.sub { color: var(--neutral-500); font-size: 14px; margin: 0 0 26px; }
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--neutral-900);
+  margin: 32px 0 12px;
+}
+h2:first-of-type { margin-top: 0; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- cartões ---------- */
+.cartao {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.cartao .rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--neutral-500);
+  margin-bottom: 8px;
+}
+.cartao .valor {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--primary-900);
+}
+.cartao .valor.negativo { color: var(--danger-500); }
+.cartao .nota { font-size: 13px; color: var(--neutral-500); margin-top: 6px; }
+
+.cartao.destaque { background: var(--primary-500); border-color: var(--primary-500); }
+.cartao.destaque .rotulo { color: var(--primary-100); }
+.cartao.destaque .valor,
+.cartao.destaque .nota { color: var(--neutral-0); }
+
+/* ---------- barra de orçamento ---------- */
+.orcamento + .orcamento { margin-top: 14px; }
+.orcamento .linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+  gap: 12px;
+}
+.orcamento .nome { font-weight: 600; font-size: 14px; }
+.orcamento .numeros { font-size: 13px; color: var(--neutral-500); }
+.barra {
+  height: 8px;
+  background: var(--neutral-100);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--primary-400);
+}
+.barra span.atencao { background: var(--warning-500); }
+.barra span.estourou { background: var(--danger-500); }
+
+/* ---------- tabela ---------- */
+.moldura {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--neutral-500);
+  background: var(--neutral-50);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--neutral-200);
+  white-space: nowrap;
+}
+td { padding: 12px 14px; border-bottom: 1px solid var(--neutral-100); }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--neutral-50); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.acoes { text-align: right; white-space: nowrap; }
+
+.entrada { color: var(--success-500); font-weight: 600; }
+.saida   { color: var(--danger-500);  font-weight: 600; }
+
+.etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.etiqueta.receita { background: var(--success-50); color: var(--success-500); }
+.etiqueta.despesa { background: var(--danger-50);  color: var(--danger-500); }
+
+/* ---------- formulário ---------- */
+form.cartao { padding: 20px; }
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: 5px;
+}
+input, select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--neutral-900);
+  padding: 9px 11px;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  background: var(--neutral-0);
+}
+input:focus, select:focus {
+  outline: 2px solid var(--primary-400);
+  outline-offset: 1px;
+  border-color: var(--primary-400);
+}
+
+/* ---------- botões ---------- */
+.botoes { display: flex; gap: 9px; margin-top: 16px; flex-wrap: wrap; }
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: var(--primary-500);
+  color: var(--neutral-0);
+}
+button:hover { background: var(--primary-600); }
+button.secundario {
+  background: var(--neutral-0);
+  color: var(--neutral-700);
+  border-color: var(--neutral-300);
+}
+button.secundario:hover { background: var(--neutral-50); }
+button.perigo { background: var(--neutral-0); color: var(--danger-500); border-color: var(--neutral-300); }
+button.perigo:hover { background: var(--danger-50); border-color: var(--danger-500); }
+button.mini { font-size: 13px; padding: 5px 11px; }
+
+/* ---------- avisos ---------- */
+.aviso {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.aviso.ok   { background: var(--success-50); color: var(--success-500); }
+.aviso.erro { background: var(--danger-50);  color: var(--danger-500); }
+.aviso[hidden] { display: none; }
+
+.vazio { padding: 30px 18px; text-align: center; color: var(--neutral-500); font-size: 14px; }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 36px;
+  font-size: 12px;
+  color: var(--neutral-500);
+}
+footer code {
+  background: var(--neutral-100);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  .menu { margin-left: 0; width: 100%; }
+  h1 { font-size: 21px; }
+  .cartao .valor { font-size: 23px; }
+}

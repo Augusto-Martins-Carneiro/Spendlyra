@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendlyra — Lançamentos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="faixa">
+      <div class="marca">
+        <span class="ponto"></span>
+        Spendlyra
+        <small>controle financeiro pessoal</small>
+      </div>
+      <nav class="menu">
+        <a href="index.html">Painel</a>
+        <a href="lancamentos.html" class="ativo">Lançamentos</a>
+        <a href="cadastros.html">Cadastros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="titulo">Novo lançamento</h1>
+    <p class="sub">O formulário usa POST e PUT; a tabela usa GET e DELETE.</p>
+
+    <div id="aviso" class="aviso" hidden></div>
+
+    <form class="cartao" id="formulario">
+      <input type="hidden" id="id">
+
+      <div class="campos">
+        <div>
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" placeholder="Mercado do mês" required>
+        </div>
+        <div>
+          <label for="valor">Valor</label>
+          <input type="number" id="valor" step="0.01" min="0.01" placeholder="250,00" required>
+        </div>
+        <div>
+          <label for="tipo">Tipo</label>
+          <select id="tipo">
+            <option value="2">Despesa</option>
+            <option value="1">Receita</option>
+          </select>
+        </div>
+        <div>
+          <label for="data">Data</label>
+          <input type="date" id="data">
+        </div>
+        <div>
+          <label for="categoria">Categoria</label>
+          <select id="categoria"></select>
+        </div>
+        <div>
+          <label for="conta">Conta</label>
+          <select id="conta"></select>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <button type="submit" id="salvar">Salvar</button>
+        <button type="button" class="secundario" id="cancelar" hidden>Cancelar edição</button>
+      </div>
+    </form>
+
+    <h2>Todos os lançamentos</h2>
+    <div class="moldura">
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Conta</th>
+              <th>Tipo</th>
+              <th class="num">Valor</th>
+              <th class="acoes"></th>
+            </tr>
+          </thead>
+          <tbody id="tabela"></tbody>
+        </table>
+      </div>
+      <div class="vazio" id="vazio" hidden>Nenhum lançamento ainda.</div>
+    </div>
+  </main>
+
+  <footer>
+    Spendlyra · Lucas Fernando Vasconcelos da Silva e Augusto Carneiro · TI23<br>
+    Dados em <code>spendlyra.db</code> (SQLite)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/lancamentos.js"></script>
+</body>
+</html>

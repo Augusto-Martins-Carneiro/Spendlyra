@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendlyra — Cadastros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="faixa">
+      <div class="marca">
+        <span class="ponto"></span>
+        Spendlyra
+        <small>controle financeiro pessoal</small>
+      </div>
+      <nav class="menu">
+        <a href="index.html">Painel</a>
+        <a href="lancamentos.html">Lançamentos</a>
+        <a href="cadastros.html" class="ativo">Cadastros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Cadastros</h1>
+    <p class="sub">Contas e categorias — onde o dinheiro está e para que ele foi.</p>
+
+    <div id="aviso" class="aviso" hidden></div>
+
+    <!-- ============ CONTAS ============ -->
+    <h2>Contas</h2>
+
+    <form class="cartao" id="formConta">
+      <input type="hidden" id="contaId">
+
+      <div class="campos">
+        <div>
+          <label for="contaNome">Nome da conta</label>
+          <input type="text" id="contaNome" placeholder="Nubank" required>
+        </div>
+        <div>
+          <label for="contaSaldo">Saldo inicial</label>
+          <input type="number" id="contaSaldo" step="0.01" placeholder="0,00" required>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <button type="submit" id="contaSalvar">Adicionar conta</button>
+        <button type="button" class="secundario" id="contaCancelar" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <div class="moldura" style="margin-top:14px">
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th class="num">Saldo inicial</th>
+              <th class="num">Saldo atual</th>
+              <th class="acoes"></th>
+            </tr>
+          </thead>
+          <tbody id="tabelaContas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORIAS ============ -->
+    <h2>Categorias</h2>
+
+    <form class="cartao" id="formCategoria">
+      <input type="hidden" id="categoriaId">
+
+      <div class="campos">
+        <div>
+          <label for="categoriaNome">Nome da categoria</label>
+          <input type="text" id="categoriaNome" placeholder="Lazer" required>
+        </div>
+        <div>
+          <label for="categoriaTeto">Orçamento mensal</label>
+          <input type="number" id="categoriaTeto" step="0.01" min="0" placeholder="0,00" required>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <button type="submit" id="categoriaSalvar">Adicionar categoria</button>
+        <button type="button" class="secundario" id="categoriaCancelar" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <div class="moldura" style="margin-top:14px">
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th class="num">Orçamento</th>
+              <th class="acoes"></th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCategorias"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="sub" style="margin-top:22px">
+      Orçamento <strong>zero</strong> significa "sem limite definido" — a categoria
+      não aparece nas barras do painel.
+    </p>
+  </main>
+
+  <footer>
+    Spendlyra · Lucas Fernando Vasconcelos da Silva e Augusto Carneiro · TI23<br>
+    Dados em <code>spendlyra.db</code> (SQLite)
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/cadastros.js"></script>
+</body>
+</html>
